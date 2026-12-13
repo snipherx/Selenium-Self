@@ -6,7 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 
 import java.time.Duration;
 
-public class _5ByStartWith {
+public class _5ByStartWithAndNormalizeSpace {
     static void main() throws InterruptedException {
         WebDriver driver = new ChromeDriver();
         driver.manage().window().maximize();
@@ -16,6 +16,11 @@ public class _5ByStartWith {
 
         driver.findElement(By.xpath("//input[starts-with(@name,'user')]")).sendKeys("Admin");
         driver.findElement(By.xpath("//input[starts-with(@name,'pass')]")).sendKeys("admin123");
+
+        /* "." is the string-value of the whole element (all descendant text combined),
+           unlike text(), which only checks the first text node. Use it when the element
+           may contain comments, whitespace nodes, or nested tags (e.g. Vue-rendered buttons).
+        */
         driver.findElement(By.xpath("//button[starts-with(normalize-space(.),'Log')]")).click();
 
         Thread.sleep(3000);
