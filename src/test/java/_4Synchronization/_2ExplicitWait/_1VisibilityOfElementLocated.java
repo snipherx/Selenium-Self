@@ -26,7 +26,7 @@ public class _1VisibilityOfElementLocated {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#hidden-box")));
         if(visibleBox.isDisplayed())
         {
-            System.out.println("Text is Visible");
+            System.out.println("Text is Visible = "+visibleBox.getText());
         }
         else
         {
